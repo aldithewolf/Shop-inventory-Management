@@ -182,3 +182,101 @@ def sales_report(sales):
     revenue = sum(sale[2] for sale in sales)
 
     return units, revenue
+
+def main() :
+    inventory = Inventory()
+    while True:
+        print("\n===== SMALL SHOP INVENTORY =====")
+        print("1. Add Supplier")
+        print("2. Add Product")
+        print("3. View Inventory")
+        print("4. Record Sale")
+        print("5. Restock Product")
+        print("6. Low Stock Alerts")
+        print("7. Sales Report")
+        print("8. Exit")
+
+        choice = input("Choose: ").strip()
+
+        match choice:
+
+            case "1":
+                sid = get_text("Supplier ID: ")
+                name = get_text("Supplier name: ")
+                phone = get_text("Phone Number: ")
+
+                if inventory.add_supplier(sid, name, phone):
+                    print("Supplier registered")
+                else:
+                    print("Supplier ID already registered")
+
+            case "2":
+                pid = get_text("Product ID: ")
+                name = get_text("Product name: ")
+                price = get_number("Price (Rp): ", 1)
+                stock = get_number("Initial stock: ")
+                minimum = get_number("Minimum stock: ")
+                sid = get_text("Supplier ID: ")
+
+                if inventory.add_product(
+                    pid, name, price, stock, minimum, sid
+                ):
+                    print("Product registered")
+                else:
+                    print("Either duplicate product ID or supplier not registered/found")
+
+            case "3":
+                count = show_inventory(inventory)
+                print(f"Total products: {count}")
+
+            case "4":
+                pid = get_text("Product ID: ")
+                quantity = get_number("Quantity sold: ", 1)
+
+                if pid not in inventory.products:
+                    print("Product not found!")
+
+                elif quantity > inventory.products[pid].stock:
+                    print("Insufficient stock")
+
+                else:
+                    total = inventory.record_sale(pid, quantity)
+                    print(f"Sale successful! Total: Rp{total:,}")
+
+            case "5":
+                pid = get_text("Product ID: ")
+                quantity = get_number("Restock quantity: ", 1)
+
+                if inventory.restock_product(pid, quantity):
+                    print("Stock updated ")
+                else:
+                    print("Product not found!")
+
+            case "6":
+                alerts = inventory.low_stock()
+
+                if not alerts:
+                    print("All products have sufficient stock")
+                else:
+                    print("\nLOW STOCK ALERTS")
+                    for p in alerts:
+                        print(f"{p.name}: {p.stock} remaining "
+                              f"(Minimum: {p.minimum})")
+
+            case "7":
+                units, revenue = sales_report(inventory.sales)
+                print("\n===== SALES REPORT =====")
+                print(f"Transactions: {len(inventory.sales)}")
+                print(f"Units sold: {units}")
+                print(f"Total revenue: Rp{revenue:,}")
+
+            case "8":
+                print("Thank you for using the system!")
+                break
+
+            case _:
+                print("Invalid menu choice!")
+
+
+if __name__ == "__main__":
+    main()
