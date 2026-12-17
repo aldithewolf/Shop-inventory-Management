@@ -94,3 +94,91 @@ class Inventory:
     def low_stock(self):
         return [p for p in self.products.values()
                 if p.needs_restock()]
+        
+def get_text(message):
+    while True:
+        value = input(message).strip()
+
+        if value:
+            return value
+
+        print("Input cannot be empty!")
+
+
+def get_number(message, minimum=0):
+    while True:
+        try:
+            value = int(input(message))
+
+            if value >= minimum:
+                return value
+
+            print(f"Minimum value is {minimum}.")
+
+        except ValueError:
+            print("Enter a valid numbre")
+
+
+def show_inventory(inventory):
+    if not inventory.products:
+        print("Inventory is empty!")
+    else:
+        print("\nID\tName\t\tPrice\tStock\tSupplier")
+
+        for p in inventory.products.values():
+            supplier = inventory.suppliers[p.supplier]
+            print(f"{p.pid}\t{p.name}\t\t{p.price}\t"
+                  f"{p.stock}\t{supplier.name}")
+
+    return len(inventory.products)
+
+
+def sales_report(sales):
+    units = sum(sale[1] for sale in sales)
+    revenue = sum(sale[2] for sale in sales)
+
+    return units, revenue
+def get_text(message):
+    while True:
+        value = input(message).strip()
+
+        if value:
+            return value
+
+        print("Input cannot be empty!")
+
+
+def get_number(message, minimum=0):
+    while True:
+        try:
+            value = int(input(message))
+
+            if value >= minimum:
+                return value
+
+            print(f"Minimum value is {minimum}.")
+
+        except ValueError:
+            print("Please enter a valid number!")
+
+
+def show_inventory(inventory):
+    if not inventory.products:
+        print("Inventory is empty!")
+    else:
+        print("\nID\tName\t\tPrice\tStock\tSupplier")
+
+        for p in inventory.products.values():
+            supplier = inventory.suppliers[p.supplier]
+            print(f"{p.pid}\t{p.name}\t\t{p.price}\t"
+                  f"{p.stock}\t{supplier.name}")
+
+    return len(inventory.products)
+
+
+def sales_report(sales):
+    """Calculate total units sold and revenue."""
+    units = sum(sale[1] for sale in sales)
+    revenue = sum(sale[2] for sale in sales)
+
+    return units, revenue
